@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frente Fria Climatização | Ar-condicionado em Esteio e região</title>
+<meta name="description" content="Instalação, limpeza e conserto de ar-condicionado split em Esteio, Canoas, Sapucaia do Sul e região. Calcule os BTUs do seu ambiente e peça o orçamento pelo WhatsApp.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Frente Fria Climatização">
+<meta property="og:description" content="Instalação, limpeza e conserto de ar-condicionado em Esteio e região.">
+<meta property="og:image" content="https://images.pexels.com/photos/7166557/pexels-photo-7166557.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta name="theme-color" content="#0b4fd8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M0 4h40" stroke="currentColor" stroke-width="3"/><path d="M4 5.5h10l-5 9zM24 5.5h10l-5 9z" fill="currentColor"/></svg>
+      Frente Fria
+    </a>
+    <nav aria-label="Seções"><a href="#servicos">Serviços</a><a href="#orcamento">Orçamento</a><a href="#instalacoes">Instalações</a><a href="#atendimento">Atendimento</a></nav>
+    <a class="btn btn-quente" href="#orcamento"><span class="so-largo">Pedir orçamento</span><span class="so-curto">Orçamento</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-texto">
+        <h1>Lá fora, 38°. No seu quarto, 23°.</h1>
+        <p>Instalação, limpeza e conserto de ar-condicionado split em Esteio, Canoas, Sapucaia do Sul e região. Calcule os BTUs do seu ambiente e receba o orçamento pelo WhatsApp.</p>
+        <div class="acoes">
+          <a class="btn btn-quente" href="#orcamento">Calcular e pedir orçamento</a>
+          <a class="btn btn-claro" href="#servicos">Ver preços</a>
+        </div>
+      </div>
+      <figure class="hero-foto">
+        <img src="https://images.pexels.com/photos/7166557/pexels-photo-7166557.jpeg?auto=compress&cs=tinysrgb&w=900"
+             srcset="https://images.pexels.com/photos/7166557/pexels-photo-7166557.jpeg?auto=compress&cs=tinysrgb&w=600 600w, https://images.pexels.com/photos/7166557/pexels-photo-7166557.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/7166557/pexels-photo-7166557.jpeg?auto=compress&cs=tinysrgb&w=1300 1300w"
+             sizes="(min-width:980px) 520px, 100vw" alt="Quarto claro com ar-condicionado split instalado acima da janela" fetchpriority="high">
+        <div class="visor" aria-label="Temperatura do ambiente: 23 graus">
+          <span class="visor-rotulo">Ambiente</span>
+          <span class="visor-temp"><b id="temp">38</b>°</span>
+          <span class="visor-modo">Frio · Vel. auto</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <div class="frente" aria-hidden="true"></div>
+
+  <section class="garantias">
+    <div class="wrap">
+      <div><strong>Orçamento grátis</strong><span>Pelo site ou por foto no WhatsApp</span></div>
+      <div><strong>Instalação em até 48 h</strong><span>Depois da aprovação do orçamento</span></div>
+      <div><strong>Garantia de 90 dias</strong><span>Por escrito, em todo serviço</span></div>
+    </div>
+  </section>
+
+  <section class="servicos" id="servicos">
+    <div class="wrap">
+      <h2>Serviços e preços</h2>
+      <p class="lead">Preços de referência para Esteio e região. O valor final é confirmado antes de começar, sem surpresa.</p>
+      <div class="tabela" role="table" aria-label="Tabela de serviços e preços">
+        <div class="linha cab" role="row"><span role="columnheader">Serviço</span><span role="columnheader">O que inclui</span><span role="columnheader">A partir de</span></div>
+        <div id="linhas-servicos"></div>
+      </div>
+      <p class="nota">Instalação padrão inclui até 3 m de tubulação, suporte da condensadora, dreno e teste. Metro adicional de tubulação: R$ 60.</p>
+    </div>
+  </section>
+
+  <section class="orcamento" id="orcamento">
+    <div class="wrap">
+      <h2>Monte seu orçamento</h2>
+      <p class="lead">Escolha o serviço e responda poucas perguntas. Para instalação, o site calcula os BTUs certos para o seu ambiente.</p>
+
+      <div class="orc-grid">
+        <form id="form-orc" novalidate>
+          <fieldset>
+            <legend>Qual serviço?</legend>
+            <div class="opcoes" id="op-servico"></div>
+          </fieldset>
+
+          <fieldset id="bloco-btu">
+            <legend>Seu ambiente</legend>
+            <div class="campo">
+              <label for="area">Tamanho do ambiente <output id="area-out" for="area">12 m²</output></label>
+              <input type="range" id="area" min="6" max="70" value="12" step="1">
+            </div>
+            <div class="campo">
+              <span class="rotulo">Sol no ambiente</span>
+              <div class="opcoes" id="op-sol"></div>
+            </div>
+            <div class="duplo">
+              <div class="campo">
+                <span class="rotulo" id="r-pessoas">Pessoas no ambiente</span>
+                <div class="contador" data-campo="pessoas" aria-labelledby="r-pessoas"><button type="button" data-d="-1" aria-label="Menos">−</button><output>2</output><button type="button" data-d="1" aria-label="Mais">+</button></div>
+              </div>
+              <div class="campo">
+                <span class="rotulo" id="r-eletronicos">Eletrônicos ligados</span>
+                <div class="contador" data-campo="eletronicos" aria-labelledby="r-eletronicos"><button type="button" data-d="-1" aria-label="Menos">−</button><output>1</output><button type="button" data-d="1" aria-label="Mais">+</button></div>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="tubo">Distância entre a parte de dentro e a de fora <output id="tubo-out" for="tubo">até 3 m</output></label>
+              <input type="range" id="tubo" min="3" max="15" value="3" step="1">
+            </div>
+            <div class="campo">
+              <span class="rotulo">Você já tem o aparelho?</span>
+              <div class="opcoes" id="op-aparelho"></div>
+            </div>
+          </fieldset>
+
+          <fieldset id="bloco-defeito" hidden>
+            <legend>O que está acontecendo?</legend>
+            <div class="opcoes" id="op-defeito"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Quantos aparelhos?</legend>
+            <div class="contador" data-campo="quantidade" aria-label="Quantidade de aparelhos"><button type="button" data-d="-1" aria-label="Menos">−</button><output>1</output><button type="button" data-d="1" aria-label="Mais">+</button></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Onde e quando</legend>
+            <div class="duplo">
+              <div class="campo">
+                <label for="cidade">Cidade</label>
+                <select id="cidade"></select>
+              </div>
+              <div class="campo">
+                <label for="bairro">Bairro</label>
+                <input id="bairro" autocomplete="address-level3" placeholder="Ex.: Centro">
+              </div>
+            </div>
+            <div class="campo">
+              <span class="rotulo">Dia da visita</span>
+              <div class="dias" id="op-dia" role="group" aria-label="Dia da visita"></div>
+            </div>
+            <div class="campo">
+              <span class="rotulo">Faixa de horário</span>
+              <div class="opcoes" id="op-faixa" role="group" aria-label="Faixa de horário"></div>
+            </div>
+            <div class="campo">
+              <label for="nome">Seu nome</label>
+              <input id="nome" autocomplete="given-name" placeholder="Como podemos te chamar?">
+            </div>
+          </fieldset>
+        </form>
+
+        <aside class="painel" aria-live="polite">
+          <div class="painel-topo"><span>Seu orçamento</span><span id="p-servico">Instalação</span></div>
+          <div class="painel-btu" id="p-btu-bloco">
+            <span>Aparelho recomendado</span>
+            <strong><b id="p-btu">12.000</b> BTUs</strong>
+            <small id="p-btu-conta"></small>
+          </div>
+          <ul class="painel-itens" id="p-itens"></ul>
+          <div class="painel-total"><span>Estimativa</span><strong id="p-total">R$ 0</strong></div>
+          <p class="painel-nota" id="p-nota">Valor confirmado na visita ou por foto do local.</p>
+          <button class="btn btn-quente" type="button" id="enviar">Enviar pedido pelo WhatsApp</button>
+          <p class="painel-aviso" id="p-aviso"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="instalacoes" id="instalacoes">
+    <div class="wrap">
+      <h2>Instalações e serviços feitos</h2>
+      <p class="lead">Casas, apartamentos e escritórios da região. Toque numa foto para ampliar.</p>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar fotos"></div>
+      <div class="galeria" id="galeria"></div>
+    </div>
+  </section>
+
+  <section class="atendimento" id="atendimento">
+    <div class="wrap atend-grid">
+      <div>
+        <h2>Onde atendemos</h2>
+        <p class="lead">A equipe vai até você. Fora destas cidades, consulte pelo WhatsApp.</p>
+        <ul class="cidades" id="lista-cidades"></ul>
+        <div class="horario">
+          <h3>Horário</h3>
+          <p>Segunda a sexta, 8h às 18h<br>Sábado, 8h às 12h</p>
+          <h3>Contato</h3>
+          <p>WhatsApp (51) 9 0000-0000</p>
+        </div>
+      </div>
+      <div class="mapa"><iframe title="Mapa de Esteio e região" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Esteio+-+RS&z=11&output=embed"></iframe></div>
+    </div>
+  </section>
+
+  <section class="duvidas" id="duvidas">
+    <div class="wrap">
+      <h2>Dúvidas comuns</h2>
+      <div class="faq" id="faq"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Frente Fria Climatização é uma empresa fictícia: projeto conceito de site para portfólio.</span>
+    <span>Fotos: Pexels. Site por Miguel Esperança.</span>
+  </div>
+</footer>
+
+<a class="conceito" href="../../#projetos">Projeto conceito de <b>Miguel Esperança</b></a>
+
+<dialog id="lightbox" aria-label="Foto ampliada">
+  <div class="lb">
+    <button class="fechar" data-fechar aria-label="Fechar">✕</button>
+    <img id="lb-img" alt="">
+    <button class="lb-nav lb-ant" id="lb-ant" aria-label="Foto anterior">‹</button>
+    <button class="lb-nav lb-prox" id="lb-prox" aria-label="Próxima foto">›</button>
+    <p id="lb-legenda"></p>
+  </div>
+</dialog>
+
+<dialog id="dlg-confirma" aria-labelledby="conf-titulo">
+  <div class="confirma">
+    <button class="fechar" data-fechar aria-label="Fechar">✕</button>
+    <h3 id="conf-titulo">Pedido pronto</h3>
+    <p>Esta é a mensagem que chega no WhatsApp da empresa:</p>
+    <pre id="conf-msg"></pre>
+    <a class="btn btn-quente" id="conf-abrir" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+    <p class="nota">Este é um site conceito, então o WhatsApp abre para você escolher um contato. No site de um cliente, o pedido vai direto para o número da empresa.</p>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
