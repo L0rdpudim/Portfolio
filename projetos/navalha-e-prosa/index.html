@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navalha &amp; Prosa | Barbearia no Centro de Canoas</title>
+<meta name="description" content="Barbearia no Centro de Canoas. Corte, degradê, barba e combos. Veja os preços e marque seu horário em 1 minuto pelo WhatsApp.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Navalha & Prosa — Barbearia em Canoas">
+<meta property="og:description" content="Corte, barba e combos. Marque seu horário em 1 minuto.">
+<meta property="og:image" content="https://images.pexels.com/photos/9146943/pexels-photo-9146943.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta name="theme-color" content="#0f3b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  PROJETO CONCEITO — Navalha & Prosa é uma barbearia fictícia criada por Miguel Esperança para portfólio.
+  Para usar com um cliente real: troque CONFIG (nome, WhatsApp), SERVICOS, BARBEIROS, HORARIOS e GALERIA no script,
+  as fotos pelas do cliente, o endereço do mapa e remova a faixa "projeto conceito" e o noindex.
+-->
+<style>
+:root{
+  --verde:#0f3b2e;
+  --verde-2:#17503f;
+  --papel:#eeefe9;
+  --papel-2:#f8f8f4;
+  --tinta:#16201c;
+  --suave:#56625d;
+  --vermelho:#c41e2e;
+  --linha:rgba(22,32,28,.16);
+  --display:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;
+  --texto:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--texto);color:var(--tinta);background:var(--papel);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--vermelho);outline-offset:3px;border-radius:4px}
+.wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;letter-spacing:.005em}
+h2{font-size:clamp(2.6rem,7vw,4.4rem);text-transform:uppercase}
+.lead{color:var(--suave);max-width:52ch;margin-top:14px;font-size:1.05rem}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:6px;font-weight:600;text-decoration:none;transition:background .15s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn-vermelho{background:var(--vermelho);color:#fff}
+.btn-vermelho:hover{background:#a8172a}
+.btn-linha{border:2px solid var(--tinta)}
+.btn-linha:hover{background:var(--tinta);color:var(--papel)}
+.btn svg{width:20px;height:20px;flex-shrink:0}
+
+/* Cabeçalho */
+.topo{position:sticky;top:0;z-index:40;background:var(--papel);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-family:var(--display);font-weight:900;font-size:1.55rem;text-transform:uppercase;text-decoration:none;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:30px;border-radius:5px;background:repeating-linear-gradient(-45deg,var(--vermelho) 0 5px,#fff 5px 10px,var(--verde) 10px 15px,#fff 15px 20px);border:1px solid var(--tinta)}
+.topo nav{display:none;gap:30px;font-weight:500}
+.topo nav a{text-decoration:none;color:var(--suave)}
+.topo nav a:hover{color:var(--tinta)}
+.topo .btn{padding:10px 16px;font-size:.95rem}
+
+/* Hero */
+.hero{padding:40px 0 0}
+.hero-grid{display:grid;gap:28px}
+.hero h1{font-size:clamp(4.6rem,19vw,11.5rem);font-weight:900;text-transform:uppercase;line-height:.82;letter-spacing:-.01em}
+.hero h1>span{display:block;white-space:nowrap}
+.hero h1 .amp{color:var(--vermelho)}
+.hero-texto p{font-size:1.15rem;max-width:34ch;margin:22px 0 28px;color:var(--suave)}
+.hero-texto p strong{color:var(--tinta);font-weight:600}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.foto-hero{position:relative;display:grid;grid-template-columns:26px 1fr;gap:0;min-height:360px}
+.poste{border:2px solid var(--tinta);border-right:0;border-radius:13px 0 0 13px;background:repeating-linear-gradient(-45deg,var(--vermelho) 0 12px,#fff 12px 24px,var(--verde) 24px 36px,#fff 36px 48px);background-size:100% 68px;animation:gira 3.2s linear infinite}
+@keyframes gira{to{background-position:0 68px}}
+.foto-hero img{width:100%;height:100%;object-fit:cover;border:2px solid var(--tinta);border-radius:0 6px 6px 0;background:var(--verde)}
+.fatos{display:grid;grid-template-columns:1fr;border-top:2px solid var(--tinta);border-bottom:2px solid var(--tinta);margin-top:40px}
+.fatos div{padding:16px 0;display:flex;gap:12px;align-items:center;font-weight:500}
+.fatos div+div{border-top:1px solid var(--linha)}
+.fatos svg{width:22px;height:22px;color:var(--vermelho);flex-shrink:0}
+
+/* Agendamento */
+.agenda{padding:88px 0}
+.agenda-grid{display:grid;gap:28px;margin-top:36px;align-items:start}
+.passos{display:grid;gap:14px}
+.agenda-grid>*,.hero-grid>*,.onde-grid>*,.passo{min-width:0}
+body{overflow-x:clip}
+.passo{background:var(--papel-2);border:1px solid var(--linha);border-radius:8px;padding:22px}
+.passo[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.passo h3{font-family:var(--texto);font-size:1.05rem;font-weight:700;line-height:1.3;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.passo h3 b{font-family:var(--display);font-size:1.5rem;width:36px;height:36px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;flex-shrink:0;line-height:1}
+.passo h3 small{margin-left:auto;font-weight:500;color:var(--suave);font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--linha);background:#fff;border-radius:6px;padding:10px 14px;text-align:left;transition:border-color .12s,background .12s}
+.chip:hover{border-color:var(--tinta)}
+.chip[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.chip[aria-pressed="true"] small{color:rgba(255,255,255,.75)}
+.chip small{display:block;color:var(--suave);font-size:.8rem}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.horas .chip:disabled{text-decoration:line-through}
+.servicos-esc{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.servicos-esc .chip{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%}
+.servicos-esc .chip span:last-child{font-weight:700;white-space:nowrap}
+.dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.dias .chip{min-width:72px;text-align:center;scroll-snap-align:start;flex-shrink:0}
+.dias .chip strong{display:block;font-family:var(--display);font-size:1.5rem;line-height:1.1}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.horas .chip{text-align:center;font-weight:600}
+.vazio{color:var(--suave);font-size:.95rem;grid-column:1/-1}
+.campos{display:grid;gap:14px}
+.campos label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+.campos input,.campos textarea{font:inherit;padding:12px 14px;border:1.5px solid var(--linha);border-radius:6px;background:#fff;width:100%}
+.campos input:focus,.campos textarea:focus{border-color:var(--verde);outline:none;box-shadow:0 0 0 3px rgba(15,59,46,.15)}
+.campos textarea{min-height:76px;resize:vertical}
+
+/* Comanda */
+.comanda{position:sticky;top:90px;background:#fff;border:2px solid var(--tinta);border-radius:8px;padding:26px 24px 24px 34px;overflow:hidden}
+.comanda::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:8px;background:radial-gradient(circle at 4px 8px,var(--papel) 4px,transparent 4.5px) 0 0/8px 16px repeat-y}
+.comanda h3{font-size:2rem;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline}
+.comanda h3 span{font-family:var(--texto);font-size:.85rem;font-weight:500;color:var(--suave);text-transform:none}
+.comanda dl{margin:18px 0;border-top:1.5px dashed var(--linha)}
+.comanda dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1.5px dashed var(--linha)}
+.comanda dt{color:var(--suave)}
+.comanda dd{font-weight:600;text-align:right}
+.comanda dd.falta{color:#a5aca9;font-weight:400}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.total strong{font-family:var(--display);font-size:2.6rem;line-height:1}
+.comanda .btn{width:100%}
+.comanda .btn[disabled]{background:#b9bfbc;cursor:not-allowed}
+.comanda .aviso{font-size:.84rem;color:var(--suave);margin-top:12px;text-align:center}
+.comanda.impressa{animation:imprime .5s ease-out}
+@keyframes imprime{from{transform:translateY(-8px);opacity:.6}to{transform:none;opacity:1}}
+
+/* Tabela de preços */
+.precos{background:var(--verde);color:#f1f2ec;padding:88px 0}
+.precos .lead{color:rgba(241,242,236,.72)}
+.quadro{display:grid;gap:40px 64px;margin-top:44px}
+.quadro h3{font-size:2.1rem;text-transform:uppercase;color:#fff;border-bottom:2px solid rgba(255,255,255,.35);padding-bottom:8px;margin-bottom:6px}
+.item{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:10px;width:100%;padding:12px 0;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
+.item .nome{font-weight:600;font-size:1.05rem}
+.item .nome small{display:block;font-weight:400;font-size:.85rem;color:rgba(241,242,236,.62)}
+.item .pontos{border-bottom:2px dotted rgba(255,255,255,.3);transform:translateY(-5px)}
+.item .valor{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1}
+.item:hover .nome,.item:focus-visible .nome{color:#ffb3ba}
+.economia{display:inline-block;margin-left:8px;background:var(--vermelho);color:#fff;font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:3px;vertical-align:2px}
+.formas{margin-top:44px;color:rgba(241,242,236,.72);font-size:.95rem}
+
+/* Galeria */
+.trabalhos{padding:88px 0}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 24px}
+.filtros .chip[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta)}
+.galeria{columns:2 160px;column-gap:10px}
+.galeria button{display:block;min-height:120px;width:100%;margin-bottom:10px;break-inside:avoid;border-radius:6px;overflow:hidden;position:relative;background:var(--verde)}
+.galeria img{width:100%;height:auto;transition:transform .35s ease}
+.galeria button:hover img{transform:scale(1.04)}
+.galeria button span{position:absolute;left:8px;bottom:8px;background:rgba(22,32,28,.82);color:#fff;font-size:.78rem;font-weight:600;padding:4px 9px;border-radius:4px}
+.galeria [hidden]{display:none}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(940px,94vw);max-height:92vh;margin:auto}
+dialog::backdrop{background:rgba(10,16,13,.86)}
+.lb{position:relative;color:#fff}
+.lb img{max-height:80vh;width:auto;max-width:100%;margin:0 auto;border-radius:6px}
+.lb p{text-align:center;margin-top:12px}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--tinta);font-size:1.4rem;display:grid;place-items:center}
+.lb-ant{left:8px}.lb-prox{right:8px}
+.fechar{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--tinta);font-size:1.3rem;display:grid;place-items:center;z-index:2}
+
+.confirma{background:var(--papel-2);color:var(--tinta);border-radius:10px;padding:28px;max-width:480px;position:relative}
+.confirma h3{font-size:2rem;text-transform:uppercase;margin-bottom:8px}
+.confirma pre{white-space:pre-wrap;font-family:var(--texto);background:#dcf8c6;border-radius:8px 8px 8px 0;padding:14px 16px;margin:16px 0;font-size:.95rem;line-height:1.5}
+.confirma .nota{font-size:.88rem;color:var(--suave);margin-top:12px}
+.confirma .btn{width:100%}
+
+/* Onde fica */
+.onde{padding:0 0 88px}
+.onde-grid{display:grid;gap:24px;margin-top:36px}
+.onde-info{display:grid;gap:24px;align-content:start}
+.onde-info h3{font-family:var(--texto);font-size:1rem;font-weight:700;margin-bottom:4px}
+.onde-info p,.onde-info li{color:var(--suave)}
+.onde-info ul{list-style:none}
+.onde-info li{display:flex;justify-content:space-between;max-width:260px}
+.onde-info li.hoje{color:var(--tinta);font-weight:600}
+.mapa{border:2px solid var(--tinta);border-radius:8px;overflow:hidden;min-height:340px;background:#dfe2dc}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+
+footer{border-top:2px solid var(--tinta);padding:28px 0 100px;font-size:.88rem;color:var(--suave)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.conceito{position:fixed;left:14px;bottom:14px;z-index:50;background:var(--tinta);color:#fff;font-size:.8rem;padding:8px 12px;border-radius:6px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.conceito b{color:#ffb3ba;font-weight:600}
+
+/* Barra fixa no celular */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--tinta);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s ease}
+.barra.on{transform:none}
+.barra div{flex:1;font-size:.88rem;line-height:1.3;min-width:0}
+.barra div strong{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra .btn{padding:11px 16px}
+
+@media (min-width:720px){
+  .fatos{grid-template-columns:repeat(3,1fr)}
+  .fatos div+div{border-top:0;border-left:1px solid var(--linha);padding-left:20px}
+  .quadro{grid-template-columns:repeat(2,1fr)}
+  .galeria{columns:3}
+}
+@media (min-width:980px){
+  .topo nav{display:flex}
+  .hero{padding-top:56px}
+  .hero-grid{grid-template-columns:1.15fr 1fr;align-items:end}
+  .hero h1{font-size:clamp(6rem,10.5vw,9.6rem)}
+  .foto-hero{min-height:520px}
+  .agenda-grid{grid-template-columns:1fr 360px}
+  .onde-grid{grid-template-columns:1fr 1.5fr}
+  .barra{display:none}
+  .conceito{bottom:18px;left:18px}
+}
+@media (max-width:979px){.comanda{position:static}}
+@media (prefers-reduced-motion:reduce){
+  .poste{animation:none}
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="logo" href="#"><i aria-hidden="true"></i>Navalha &amp; Prosa</a>
+    <nav aria-label="Seções"><a href="#precos">Preços</a><a href="#trabalhos">Trabalhos</a><a href="#onde">Onde fica</a></nav>
+    <a class="btn btn-vermelho" href="#agendar">Agendar</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-texto">
+          <h1><span>Navalha</span><span><span class="amp">&amp;</span> Prosa</span></h1>
+          <p><strong>Barbearia no Centro de Canoas.</strong> Corte bem feito, barba na navalha e conversa boa. Escolha o horário aqui e confirme pelo WhatsApp em 1 minuto.</p>
+          <div class="acoes">
+            <a class="btn btn-vermelho" href="#agendar">Agendar horário</a>
+            <a class="btn btn-linha" href="#precos">Ver preços</a>
+          </div>
+        </div>
+        <div class="foto-hero">
+          <div class="poste" aria-hidden="true"></div>
+          <img src="https://images.pexels.com/photos/9146943/pexels-photo-9146943.jpeg?auto=compress&cs=tinysrgb&w=1000"
+               srcset="https://images.pexels.com/photos/9146943/pexels-photo-9146943.jpeg?auto=compress&cs=tinysrgb&w=600 600w, https://images.pexels.com/photos/9146943/pexels-photo-9146943.jpeg?auto=compress&cs=tinysrgb&w=1000 1000w, https://images.pexels.com/photos/9146943/pexels-photo-9146943.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w"
+               sizes="(min-width:980px) 520px, 100vw" alt="Salão da barbearia com cadeiras de barbeiro, espelhos e luz amarela" fetchpriority="high">
+        </div>
+      </div>
+      <div class="fatos">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="fato-horario">Ter a sex 9h às 20h, sáb 8h às 17h</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Centro de Canoas, perto da estação do Trensurb</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Pix, cartão e dinheiro</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="agenda" id="agendar">
+    <div class="wrap">
+      <h2>Marque seu horário</h2>
+      <p class="lead">Escolha o serviço, o barbeiro, o dia e a hora. O pedido vai pronto para o WhatsApp da barbearia, que confirma em seguida.</p>
+      <div class="agenda-grid">
+        <div class="passos">
+          <section class="passo" aria-labelledby="p1">
+            <h3 id="p1"><b>1</b>Serviço</h3>
+            <div class="servicos-esc" id="lista-servicos"></div>
+          </section>
+          <section class="passo" id="passo-barbeiro" aria-labelledby="p2" aria-disabled="true">
+            <h3 id="p2"><b>2</b>Barbeiro</h3>
+            <div class="chips" id="lista-barbeiros"></div>
+          </section>
+          <section class="passo" id="passo-dia" aria-labelledby="p3" aria-disabled="true">
+            <h3 id="p3"><b>3</b>Dia<small>Fechado domingo e segunda</small></h3>
+            <div class="dias" id="lista-dias"></div>
+          </section>
+          <section class="passo" id="passo-hora" aria-labelledby="p4" aria-disabled="true">
+            <h3 id="p4"><b>4</b>Horário</h3>
+            <div class="horas" id="lista-horas"><p class="vazio">Escolha um dia para ver os horários livres.</p></div>
+          </section>
+          <section class="passo" id="passo-dados" aria-labelledby="p5" aria-disabled="true">
+            <h3 id="p5"><b>5</b>Seus dados</h3>
+            <div class="campos">
+              <label>Seu nome<input id="nome" autocomplete="given-name" placeholder="Como podemos te chamar?"></label>
+              <label>Observação (opcional)<textarea id="obs" placeholder="Ex.: quero manter o comprimento em cima"></textarea></label>
+            </div>
+          </section>
+        </div>
+
+        <aside class="comanda" id="comanda" aria-live="polite">
+          <h3>Comanda <span id="comanda-num"></span></h3>
+          <dl>
+            <div><dt>Serviço</dt><dd id="c-servico" class="falta">escolha</dd></div>
+            <div><dt>Barbeiro</dt><dd id="c-barbeiro" class="falta">escolha</dd></div>
+            <div><dt>Dia</dt><dd id="c-dia" class="falta">escolha</dd></div>
+            <div><dt>Horário</dt><dd id="c-hora" class="falta">escolha</dd></div>
+            <div><dt>Duração</dt><dd id="c-duracao" class="falta">—</dd></div>
+          </dl>
+          <div class="total"><span>Total</span><strong id="c-total">R$ 0</strong></div>
+          <button class="btn btn-vermelho" id="confirmar" disabled>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8z"/></svg>
+            Confirmar pelo WhatsApp
+          </button>
+          <p class="aviso" id="aviso">Escolha o serviço para começar.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="precos" id="precos">
+    <div class="wrap">
+      <h2>Tabela de preços</h2>
+      <p class="lead">Preço fechado, sem surpresa no fim. Toque num serviço para agendar direto.</p>
+      <div class="quadro" id="quadro"></div>
+      <p class="formas">Pix, cartão de débito e crédito ou dinheiro. Atrasos acima de 15 minutos podem precisar de remarcação.</p>
+    </div>
+  </section>
+
+  <section class="trabalhos" id="trabalhos">
+    <div class="wrap">
+      <h2>Trabalhos da casa</h2>
+      <p class="lead">Alguns cortes e barbas feitos na cadeira. Toque numa foto para ampliar.</p>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar trabalhos"></div>
+      <div class="galeria" id="galeria"></div>
+    </div>
+  </section>
+
+  <section class="onde" id="onde">
+    <div class="wrap">
+      <h2>Onde fica</h2>
+      <div class="onde-grid">
+        <div class="onde-info">
+          <div><h3>Endereço</h3><p>Centro de Canoas, RS<br>a 5 minutos a pé da estação Canoas do Trensurb</p></div>
+          <div><h3>Horários</h3><ul id="lista-horarios"></ul></div>
+          <div><h3>Contato</h3><p>WhatsApp (51) 9 0000-0000</p></div>
+          <a class="btn btn-vermelho" href="#agendar" style="justify-self:start">Agendar horário</a>
+        </div>
+        <div class="mapa"><iframe title="Mapa do Centro de Canoas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Centro,+Canoas+-+RS&output=embed"></iframe></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Navalha &amp; Prosa é uma barbearia fictícia: projeto conceito de site para portfólio.</span>
+    <span>Fotos: Pexels. Site por Miguel Esperança.</span>
+  </div>
+</footer>
+
+<a class="conceito" href="../../#projetos">Projeto conceito de <b>Miguel Esperança</b></a>
+
+<div class="barra" id="barra" aria-hidden="true">
+  <div><strong id="b-titulo">Corte</strong><span id="b-sub">Escolha barbeiro, dia e hora</span></div>
+  <a class="btn btn-vermelho" href="#agendar" id="b-btn">Continuar</a>
+</div>
+
+<dialog id="lightbox" aria-label="Foto ampliada">
+  <div class="lb">
+    <button class="fechar" data-fechar aria-label="Fechar">✕</button>
+    <img id="lb-img" alt="">
+    <button class="lb-nav lb-ant" id="lb-ant" aria-label="Foto anterior">‹</button>
+    <button class="lb-nav lb-prox" id="lb-prox" aria-label="Próxima foto">›</button>
+    <p id="lb-legenda"></p>
+  </div>
+</dialog>
+
+<dialog id="dlg-confirma" aria-labelledby="conf-titulo">
+  <div class="confirma">
+    <button class="fechar" data-fechar aria-label="Fechar">✕</button>
+    <h3 id="conf-titulo">Pedido pronto</h3>
+    <p>Esta é a mensagem que chega no WhatsApp da barbearia:</p>
+    <pre id="conf-msg"></pre>
+    <a class="btn btn-vermelho" id="conf-abrir" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+    <p class="nota">Este é um site conceito, então o WhatsApp abre para você escolher um contato. No site de um cliente, o pedido vai direto para o número da barbearia.</p>
+  </div>
+</dialog>
+
+<script>
+/* ===================== CONFIGURAÇÃO (troque para um cliente real) ===================== */
+const CONFIG = {
+  nome: "Navalha & Prosa",
+  whatsapp: "",            // ex.: "5551999999999". Vazio = modo conceito (mostra a mensagem antes de abrir)
+  diasAFrente: 14,
+  intervalo: 30            // minutos entre horários
+};
+
+const SERVICOS = [
+  {id:"corte",        cat:"Cortes", nome:"Corte",                 desc:"Máquina e tesoura",                min:40,  preco:45},
+  {id:"degrade",      cat:"Cortes", nome:"Degradê",               desc:"Navalhado ou na zero",             min:45,  preco:50},
+  {id:"tesoura",      cat:"Cortes", nome:"Corte na tesoura",      desc:"Para quem gosta de comprimento",   min:50,  preco:55},
+  {id:"infantil",     cat:"Cortes", nome:"Corte infantil",        desc:"Até 12 anos",                      min:30,  preco:40},
+  {id:"barba",        cat:"Barba",  nome:"Barba",                 desc:"Toalha quente e navalha",          min:30,  preco:35},
+  {id:"barboterapia", cat:"Barba",  nome:"Barboterapia",          desc:"Esfoliação, hidratação e massagem",min:45,  preco:50},
+  {id:"combo",        cat:"Combos", nome:"Corte + barba",         desc:"O clássico da casa",               min:70,  preco:75, economia:5},
+  {id:"combo-deg",    cat:"Combos", nome:"Degradê + barba",       desc:"",                                 min:75,  preco:80, economia:5},
+  {id:"pai-filho",    cat:"Combos", nome:"Pai e filho",           desc:"Dois cortes no mesmo horário",     min:70,  preco:80, economia:5},
+  {id:"pezinho",      cat:"Extras", nome:"Pezinho",               desc:"Entre um corte e outro",           min:15,  preco:15},
+  {id:"sobrancelha",  cat:"Extras", nome:"Sobrancelha",           desc:"Na navalha",                       min:15,  preco:15},
+  {id:"pigmentacao",  cat:"Extras", nome:"Pigmentação",           desc:"Barba ou cabelo",                  min:30,  preco:30},
+  {id:"platinado",    cat:"Extras", nome:"Platinado",             desc:"Descoloração completa",            min:120, preco:140}
+];
+
+const BARBEIROS = [
+  {id:"qualquer", nome:"Quem estiver livre", desc:"Mais horários"},
+  {id:"rafa", nome:"Rafa", desc:"Degradê e desenhos", folga:[2]},
+  {id:"dudu", nome:"Dudu", desc:"Tesoura e clássicos", folga:[3]},
+  {id:"leo",  nome:"Léo",  desc:"Barba e barboterapia", folga:[5]}
+];
+
+// 0 = domingo ... 6 = sábado. null = fechado.
+const HORARIOS = {0:null, 1:null, 2:["09:00","20:00"], 3:["09:00","20:00"], 4:["09:00","20:00"], 5:["09:00","20:00"], 6:["08:00","17:00"]};
+const FERIADOS = ["2026-12-25", "2027-01-01"];   // dias fechados fora do normal (AAAA-MM-DD)
+
+const GALERIA = [
+  {id:7781852,  cat:"Degradê",   alt:"Degradê baixo com risca e barba alinhada, vista de lado"},
+  {id:19664889, cat:"Platinado", alt:"Platinado com laterais baixas"},
+  {id:4402248,  cat:"Barba",     alt:"Barba cheia desenhada, cliente se olhando no espelho"},
+  {id:33461079, cat:"Degradê",   alt:"Acabamento do degradê com máquina e pente"},
+  {id:32329615, cat:"Tesoura",   alt:"Corte na tesoura, detalhe das mãos do barbeiro"},
+  {id:897263,   cat:"Barba",     alt:"Barba aparada na máquina"},
+  {id:7781848,  cat:"Degradê",   alt:"Degradê alto com topete penteado para o lado"},
+  {id:19664861, cat:"Infantil",  alt:"Corte infantil na cadeira"},
+  {id:16997937, cat:"Tesoura",   alt:"Corte clássico na tesoura"},
+  {id:19664892, cat:"Platinado", alt:"Platinado com acabamento na nuca"}
+];
+/* ====================================================================================== */
+
+const $ = id => document.getElementById(id);
+const DIAS_SEM = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const DIAS_LONGO = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const brl = v => "R$ " + v.toLocaleString("pt-BR");
+const dur = m => m < 60 ? `${m} min` : `${Math.floor(m/60)}h${m%60 ? String(m%60).padStart(2,"0") : ""}`;
+const foto = (id,w) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const min = hhmm => { const [h,m] = hhmm.split(":").map(Number); return h*60+m; };
+const hhmm = m => `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;
+const isoDia = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+
+const estado = {servico:null, barbeiro:null, dia:null, hora:null, barbeiroAtribuido:null};
+
+/* Ocupação simulada: determinística por dia + barbeiro + horário, para parecer uma agenda real. */
+function ocupado(dia, barbeiroId, m){
+  let h = 2166136261;
+  for (const c of `${dia}|${barbeiroId}|${m}`) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return (h >>> 0) % 100 < 28;
+}
+function abertoNo(data){ return !!HORARIOS[data.getDay()] && !FERIADOS.includes(isoDia(data)); }
+function trabalha(barbeiro, data){
+  return abertoNo(data) && !(barbeiro.folga || []).includes(data.getDay());
+}
+function livre(barbeiro, data, inicio, duracao){
+  if (!trabalha(barbeiro, data)) return false;
+  const [ab, fe] = HORARIOS[data.getDay()].map(min);
+  if (inicio < ab || inicio + duracao > fe) return false;
+  for (let m = inicio; m < inicio + duracao; m += CONFIG.intervalo)
+    if (ocupado(isoDia(data), barbeiro.id, m)) return false;
+  return true;
+}
+function barbeiroLivre(data, inicio, duracao){
+  const reais = BARBEIROS.filter(b => b.id !== "qualquer");
+  if (estado.barbeiro.id !== "qualquer") return livre(estado.barbeiro, data, inicio, duracao) ? estado.barbeiro : null;
+  return reais.find(b => livre(b, data, inicio, duracao)) || null;
+}
+
+/* ---------- Passo 1: serviços ---------- */
+function renderServicos(){
+  $("lista-servicos").innerHTML = SERVICOS.map(s =>
+    `<button class="chip" data-s="${s.id}" aria-pressed="false"><span>${s.nome}<small>${dur(s.min)}${s.desc ? " · " + s.desc : ""}</small></span><span>${brl(s.preco)}</span></button>`
+  ).join("");
+  $("lista-servicos").querySelectorAll("button").forEach(b => b.onclick = () => escolherServico(b.dataset.s));
+}
+function escolherServico(id, rolar){
+  estado.servico = SERVICOS.find(s => s.id === id);
+  estado.hora = null;
+  marcar("lista-servicos", "s", id);
+  libera("passo-barbeiro");
+  if (!estado.barbeiro) escolherBarbeiro("qualquer"); else { renderDias(); renderHoras(); }
+  atualizar();
+  if (rolar) $("agendar").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+}
+
+/* ---------- Passo 2: barbeiros ---------- */
+function renderBarbeiros(){
+  $("lista-barbeiros").innerHTML = BARBEIROS.map(b =>
+    `<button class="chip" data-b="${b.id}" aria-pressed="false">${b.nome}<small>${b.desc}</small></button>`).join("");
+  $("lista-barbeiros").querySelectorAll("button").forEach(b => b.onclick = () => escolherBarbeiro(b.dataset.b));
+}
+function escolherBarbeiro(id){
+  estado.barbeiro = BARBEIROS.find(b => b.id === id);
+  estado.hora = null;
+  marcar("lista-barbeiros", "b", id);
+  libera("passo-dia");
+  renderDias();
+  renderHoras();
+  atualizar();
+}
+
+/* ---------- Passo 3: dias ---------- */
+function proximosDias(){
+  const dias = [], hoje = new Date(); hoje.setHours(0,0,0,0);
+  for (let i = 0; i < CONFIG.diasAFrente; i++){ const d = new Date(hoje); d.setDate(hoje.getDate()+i); dias.push(d); }
+  return dias;
+}
+function horariosDoDia(data){
+  if (!estado.servico || !estado.barbeiro || !abertoNo(data)) return [];
+  const [ab, fe] = HORARIOS[data.getDay()].map(min);
+  const agora = new Date(), ehHoje = isoDia(data) === isoDia(agora);
+  const limite = agora.getHours()*60 + agora.getMinutes() + 30;
+  const lista = [];
+  for (let m = ab; m + estado.servico.min <= fe; m += CONFIG.intervalo){
+    if (ehHoje && m < limite) continue;
+    const b = barbeiroLivre(data, m, estado.servico.min);
+    lista.push({m, livre: !!b, barbeiro: b});
+  }
+  return lista;
+}
+function renderDias(){
+  const el = $("lista-dias");
+  el.innerHTML = proximosDias().map(d => {
+    const iso = isoDia(d), livres = horariosDoDia(d).filter(h => h.livre).length;
+    const fechado = !abertoNo(d);
+    const folga = !fechado && estado.barbeiro && estado.barbeiro.id !== "qualquer" && !trabalha(estado.barbeiro, d);
+    const status = fechado ? "fechado" : folga ? "folga" : !livres ? "lotado" : livres === 1 ? "1 livre" : `${livres} livres`;
+    const rot = isoDia(d) === isoDia(new Date()) ? "Hoje" : DIAS_SEM[d.getDay()];
+    return `<button class="chip" data-d="${iso}" aria-pressed="${estado.dia === iso}" ${(fechado || !livres) ? "disabled" : ""}
+      aria-label="${DIAS_LONGO[d.getDay()]}, ${d.getDate()}/${d.getMonth()+1}, ${folga ? `folga do ${estado.barbeiro.nome}` : status}">
+      ${rot}<strong>${d.getDate()}</strong><small>${status}</small></button>`;
+  }).join("");
+  el.querySelectorAll("button").forEach(b => b.onclick = () => escolherDia(b.dataset.d));
+  if (estado.dia && el.querySelector(`[data-d="${estado.dia}"]:disabled`)) { estado.dia = null; }
+}
+function escolherDia(iso){
+  estado.dia = iso; estado.hora = null;
+  marcar("lista-dias", "d", iso);
+  libera("passo-hora");
+  renderHoras();
+  atualizar();
+}
+
+/* ---------- Passo 4: horários ---------- */
+function dataDe(iso){ const [a,m,d] = iso.split("-").map(Number); return new Date(a, m-1, d); }
+function renderHoras(){
+  const el = $("lista-horas");
+  if (!estado.dia){ el.innerHTML = '<p class="vazio">Escolha um dia para ver os horários livres.</p>'; return; }
+  const lista = horariosDoDia(dataDe(estado.dia));
+  if (!lista.some(h => h.livre)){ el.innerHTML = '<p class="vazio">Sem horários livres nesse dia para esse serviço. Tente outro dia ou outro barbeiro.</p>'; return; }
+  el.innerHTML = lista.map(h =>
+    `<button class="chip" data-h="${h.m}" aria-pressed="${estado.hora === h.m}" ${h.livre ? "" : "disabled"} aria-label="${hhmm(h.m)}${h.livre ? "" : ", ocupado"}">${hhmm(h.m)}</button>`).join("");
+  el.querySelectorAll("button:not(:disabled)").forEach(b => b.onclick = () => escolherHora(Number(b.dataset.h)));
+}
+function escolherHora(m){
+  estado.hora = m;
+  estado.barbeiroAtribuido = barbeiroLivre(dataDe(estado.dia), m, estado.servico.min);
+  marcar("lista-horas", "h", String(m));
+  libera("passo-dados");
+  atualizar();
+  $("comanda").classList.remove("impressa"); void $("comanda").offsetWidth; $("comanda").classList.add("impressa");
+}
+
+/* ---------- Comanda e confirmação ---------- */
+function marcar(lista, attr, valor){
+  $(lista).querySelectorAll(`[data-${attr}]`).forEach(b => b.setAttribute("aria-pressed", b.dataset[attr] === valor));
+}
+function libera(id){ $(id).setAttribute("aria-disabled", "false"); }
+function dd(id, txt){ const el = $(id); el.textContent = txt || "escolha"; el.classList.toggle("falta", !txt); }
+function textoDia(){
+  if (!estado.dia) return "";
+  const d = dataDe(estado.dia);
+  return `${DIAS_LONGO[d.getDay()]}, ${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`;
+}
+function nomeBarbeiro(){
+  if (!estado.barbeiro) return "";
+  if (estado.barbeiro.id === "qualquer") return estado.barbeiroAtribuido ? estado.barbeiroAtribuido.nome : "Quem estiver livre";
+  return estado.barbeiro.nome;
+}
+function atualizar(){
+  const s = estado.servico;
+  dd("c-servico", s && s.nome);
+  dd("c-barbeiro", nomeBarbeiro());
+  dd("c-dia", textoDia());
+  dd("c-hora", estado.hora != null ? hhmm(estado.hora) : "");
+  $("c-duracao").textContent = s ? dur(s.min) : "—";
+  $("c-duracao").classList.toggle("falta", !s);
+  $("c-total").textContent = brl(s ? s.preco : 0);
+
+  const nome = $("nome").value.trim();
+  const pronto = s && estado.barbeiro && estado.dia && estado.hora != null && nome;
+  $("confirmar").disabled = !pronto;
+  $("aviso").textContent = !s ? "Escolha o serviço para começar."
+    : !estado.dia ? "Agora escolha o dia."
+    : estado.hora == null ? "Escolha um horário livre."
+    : !nome ? "Falta só o seu nome."
+    : "Tudo certo. A barbearia confirma pelo WhatsApp.";
+
+  // barra fixa no celular
+  $("barra").classList.toggle("on", !!s);
+  $("b-titulo").textContent = s ? `${s.nome} · ${brl(s.preco)}` : "";
+  $("b-sub").textContent = estado.hora != null ? `${textoDia()} às ${hhmm(estado.hora)}` : "Escolha dia e hora";
+}
+function mensagem(){
+  const s = estado.servico, obs = $("obs").value.trim();
+  return [
+    `Olá! Quero agendar na ${CONFIG.nome}:`,
+    ``,
+    `Serviço: ${s.nome} (${brl(s.preco)}, ${dur(s.min)})`,
+    `Barbeiro: ${nomeBarbeiro()}`,
+    `Dia: ${textoDia()}`,
+    `Horário: ${hhmm(estado.hora)}`,
+    `Nome: ${$("nome").value.trim()}`,
+    obs ? `Obs.: ${obs}` : ""
+  ].filter((l, i, a) => l !== "" || (i === 1)).join("\n");
+}
+$("confirmar").onclick = () => {
+  const txt = mensagem();
+  if (CONFIG.whatsapp){
+    window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
+    return;
+  }
+  $("conf-msg").textContent = txt;
+  $("conf-abrir").href = `https://wa.me/?text=${encodeURIComponent(txt)}`;
+  $("dlg-confirma").showModal();
+};
+$("nome").addEventListener("input", atualizar);
+
+/* ---------- Tabela de preços ---------- */
+function renderQuadro(){
+  const cats = [...new Set(SERVICOS.map(s => s.cat))];
+  $("quadro").innerHTML = cats.map(c => `<div><h3>${c}</h3>${
+    SERVICOS.filter(s => s.cat === c).map(s => `
+      <button class="item" data-agendar="${s.id}" aria-label="Agendar ${s.nome}, ${brl(s.preco)}">
+        <span class="nome">${s.nome}${s.economia ? `<span class="economia">economize ${brl(s.economia)}</span>` : ""}<small>${dur(s.min)}${s.desc ? " · " + s.desc : ""}</small></span>
+        <span class="pontos" aria-hidden="true"></span>
+        <span class="valor">${brl(s.preco)}</span>
+      </button>`).join("")}</div>`).join("");
+  $("quadro").querySelectorAll("[data-agendar]").forEach(b => b.onclick = () => escolherServico(b.dataset.agendar, true));
+}
+
+/* ---------- Galeria ---------- */
+let filtroAtual = "Todos", visiveis = [], atual = 0;
+function renderGaleria(){
+  const cats = ["Todos", ...new Set(GALERIA.map(g => g.cat))];
+  $("filtros").innerHTML = cats.map(c => `<button class="chip" data-f="${c}" aria-pressed="${c === filtroAtual}">${c}</button>`).join("");
+  $("filtros").querySelectorAll("button").forEach(b => b.onclick = () => { filtroAtual = b.dataset.f; marcar("filtros", "f", filtroAtual); filtrar(); });
+  $("galeria").innerHTML = GALERIA.map((g, i) =>
+    `<button data-i="${i}" data-cat="${g.cat}" aria-label="Ampliar: ${g.alt}">
+      <img src="${foto(g.id, 500)}" srcset="${foto(g.id, 400)} 400w, ${foto(g.id, 700)} 700w" sizes="(min-width:720px) 33vw, 50vw" alt="${g.alt}" loading="lazy">
+      <span>${g.cat}</span></button>`).join("");
+  $("galeria").querySelectorAll("button").forEach(b => b.onclick = () => abrir(Number(b.dataset.i)));
+  filtrar();
+}
+function filtrar(){
+  visiveis = [];
+  $("galeria").querySelectorAll("button").forEach(b => {
+    const ok = filtroAtual === "Todos" || b.dataset.cat === filtroAtual;
+    b.hidden = !ok;
+    if (ok) visiveis.push(Number(b.dataset.i));
+  });
+}
+function mostrar(){
+  const g = GALERIA[visiveis[atual]];
+  $("lb-img").src = foto(g.id, 1200); $("lb-img").alt = g.alt;
+  $("lb-legenda").textContent = `${g.cat}: ${g.alt}`;
+}
+function abrir(i){ atual = visiveis.indexOf(i); mostrar(); $("lightbox").showModal(); }
+$("lb-ant").onclick = () => { atual = (atual - 1 + visiveis.length) % visiveis.length; mostrar(); };
+$("lb-prox").onclick = () => { atual = (atual + 1) % visiveis.length; mostrar(); };
+$("lightbox").addEventListener("keydown", e => { if (e.key === "ArrowLeft") $("lb-ant").click(); if (e.key === "ArrowRight") $("lb-prox").click(); });
+
+document.querySelectorAll("dialog").forEach(d => {
+  d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-fechar]")) d.close(); });
+});
+
+/* ---------- Horários de funcionamento ---------- */
+function renderHorarios(){
+  const ordem = [2,3,4,5,6,0,1], hoje = new Date().getDay();
+  $("lista-horarios").innerHTML = ordem.map(d => {
+    const h = HORARIOS[d];
+    return `<li class="${d === hoje ? "hoje" : ""}"><span>${DIAS_LONGO[d][0].toUpperCase() + DIAS_LONGO[d].slice(1)}${d === hoje ? " (hoje)" : ""}</span><span>${h ? `${h[0]} às ${h[1]}` : "fechado"}</span></li>`;
+  }).join("");
+}
+
+/* ---------- Início ---------- */
+$("comanda-num").textContent = "nº " + String(Math.floor(Date.now() / 6e4) % 1000).padStart(3, "0");
+renderServicos(); renderBarbeiros(); renderDias(); renderQuadro(); renderGaleria(); renderHorarios(); atualizar();
+</script>
+</body>
+</html>
